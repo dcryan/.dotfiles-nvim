@@ -1,6 +1,7 @@
 return {
 	{
-		"folke/tokyonight.nvim",
+		"blakedietz/tokyonight.nvim",
+		branch = "feat/colors-chemes/dracula-pro",
 		lazy = false,
 		priority = 1000,
 		opts = {

@@ -1,4 +1,4 @@
-vim.cmd.colorscheme("tokyonight-moon")
+vim.cmd.colorscheme("tokyonight-dracula-pro-blade")
 
 -- vim.cmd("filetype plugin on")
 -- vim.cmd("syntax on")
@@ -41,6 +41,9 @@ vim.opt.foldlevel = 99
 
 -- change foldcolumn to 1
 vim.opt.foldcolumn = "1"
+
+-- Show full file context in diffs with inline view
+vim.opt.diffopt:append("context:99999")
 
 -- Assign signs to Diagnostics
 vim.diagnostic.config({
