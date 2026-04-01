@@ -1,6 +1,7 @@
 return {
 	{
 		"echasnovski/mini.indentscope",
+		cond = not vim.g.vscode,
 		opts = {
 			symbol = "▏",
 			draw = {
@@ -17,6 +18,7 @@ return {
 
 	{
 		"echasnovski/mini.cursorword",
+		cond = not vim.g.vscode,
 		version = "*",
 		config = function()
 			require("mini.cursorword").setup()

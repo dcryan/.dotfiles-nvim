@@ -6,16 +6,12 @@ return {
 	lazy = false,
 	opts = {
 		options = {
+			numbers = "ordinal",
 			indicator = {
 				icon = "", -- this should be omitted if indicator style is not 'icon'
 				style = "underline",
 			},
-			show_buffer_close_icons = true,
-			hover = {
-				enabled = true,
-				delay = 200,
-				reveal = { "close" },
-			},
+			show_buffer_close_icons = false,
 			separator_style = { "", "" },
 			offsets = {
 				{

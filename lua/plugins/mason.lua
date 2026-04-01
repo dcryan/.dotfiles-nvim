@@ -44,56 +44,56 @@ return {
 			-- used to enable autocompletion (assign to every lsp server config)
 			local capabilities = cmp_nvim_lsp.default_capabilities()
 
-			mason_lspconfig.setup_handlers({
-				-- default handler for installed servers
-				function(server_name)
-					lspconfig[server_name].setup({
-						capabilities = capabilities,
-					})
-				end,
-				["yamlls"] = function()
-					lspconfig.yamlls.setup({
-						capabilities = capabilities,
-						settings = {
-							yaml = {
-								validate = true,
-								schemaStore = {
-									enable = true,
-								},
-								schemas = {
-									["https://raw.githubusercontent.com/awslabs/goformation/master/schema/cloudformation.schema.json"] = "*.cf.yaml",
-									["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"] = "docker-compose*.yml",
-								},
-								customTags = {
-									"!Ref",
-									"!Sub",
-									"!GetAtt",
-									"!Join",
-									"!Split",
-								},
-							},
-						},
-					})
-				end,
-				["lua_ls"] = function()
-					lspconfig.lua_ls.setup({
-						capabilities = capabilities,
-						settings = {
-							Lua = {
-								runtime = {
-									version = "LuaJIT",
-								},
-								diagnostics = {
-									globals = { "vim" },
-								},
-								workspace = {
-									library = { vim.env.VIMRUNTIME },
-								},
-							},
-						},
-					})
-				end,
-			})
+			-- mason_lspconfig.setup_handlers({
+			-- 	-- default handler for installed servers
+			-- 	function(server_name)
+			-- 		lspconfig[server_name].setup({
+			-- 			capabilities = capabilities,
+			-- 		})
+			-- 	end,
+			-- 	["yamlls"] = function()
+			-- 		lspconfig.yamlls.setup({
+			-- 			capabilities = capabilities,
+			-- 			settings = {
+			-- 				yaml = {
+			-- 					validate = true,
+			-- 					schemaStore = {
+			-- 						enable = true,
+			-- 					},
+			-- 					schemas = {
+			-- 						["https://raw.githubusercontent.com/awslabs/goformation/master/schema/cloudformation.schema.json"] = "*.cf.yaml",
+			-- 						["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"] = "docker-compose*.yml",
+			-- 					},
+			-- 					customTags = {
+			-- 						"!Ref",
+			-- 						"!Sub",
+			-- 						"!GetAtt",
+			-- 						"!Join",
+			-- 						"!Split",
+			-- 					},
+			-- 				},
+			-- 			},
+			-- 		})
+			-- 	end,
+			-- 	["lua_ls"] = function()
+			-- 		lspconfig.lua_ls.setup({
+			-- 			capabilities = capabilities,
+			-- 			settings = {
+			-- 				Lua = {
+			-- 					runtime = {
+			-- 						version = "LuaJIT",
+			-- 					},
+			-- 					diagnostics = {
+			-- 						globals = { "vim" },
+			-- 					},
+			-- 					workspace = {
+			-- 						library = { vim.env.VIMRUNTIME },
+			-- 					},
+			-- 				},
+			-- 			},
+			-- 		})
+			-- 	end,
+			-- })
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("UserLspConfig", {}),

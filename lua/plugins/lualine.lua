@@ -9,7 +9,15 @@ return {
 			theme = "tokyonight",
 			section_separators = { left = "", right = "" },
 			component_separators = { left = "", right = "" },
-			disabled_filetypes = { "neo-tree", "Avante", "AvanteSelectedFiles", "AvanteInput", "snacks_dashboard" },
+			disabled_filetypes = {
+				"neo-tree",
+				"Avante",
+				"AvanteSelectedFiles",
+				"AvanteInput",
+				"snacks_dashboard",
+				"snacks_terminal",
+				"codecompanion",
+			},
 		},
 		-- tabline = {
 		-- 	lualine_a = { "buffers" },
