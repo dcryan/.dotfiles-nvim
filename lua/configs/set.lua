@@ -1,9 +1,38 @@
-vim.cmd.colorscheme("tokyonight-dracula-pro-blade")
-
 -- vim.cmd("filetype plugin on")
 -- vim.cmd("syntax on")
 
 vim.opt.termguicolors = true -- True color support
+
+local function system_appearance()
+	if vim.fn.has("macunix") ~= 1 then
+		return "dark"
+	end
+
+	local ok, output = pcall(vim.fn.system, { "defaults", "read", "-g", "AppleInterfaceStyle" })
+	if ok and output:match("Dark") then
+		return "dark"
+	end
+
+	return "light"
+end
+
+local function sync_colorscheme_with_system()
+	local appearance = system_appearance()
+	local colorscheme = appearance == "dark" and "tokyonight-dracula-pro-blade" or "tokyonight-day"
+
+	if vim.g.colors_name ~= colorscheme then
+		vim.o.background = appearance
+		vim.cmd.colorscheme(colorscheme)
+	end
+end
+
+sync_colorscheme_with_system()
+
+vim.api.nvim_create_autocmd({ "FocusGained", "VimEnter" }, {
+	group = vim.api.nvim_create_augroup("SystemAppearanceColorscheme", { clear = true }),
+	callback = sync_colorscheme_with_system,
+})
+
 vim.opt.number = true -- Show Line Numbers
 vim.opt.relativenumber = true -- Show relative line numbers
 vim.opt.tabstop = 2 -- Number of visual spaces per tab
