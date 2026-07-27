@@ -28,7 +28,6 @@ return {
 				"lua_ls",
 				"jsonls",
 				"tailwindcss",
-				"tflint",
 				"yamlls",
 			},
 			automatic_installation = true,
