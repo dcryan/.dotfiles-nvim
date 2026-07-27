@@ -10,7 +10,6 @@ return {
 			css = { "stylelint" },
 			dockerfile = { "hadolint" },
 			html = { "stylelint" },
-			java = { "checkstyle" },
 			javascript = { "eslint" },
 			javascriptreact = { "eslint" },
 			json = { "jsonlint" },

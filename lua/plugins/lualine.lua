@@ -16,7 +16,6 @@ return {
 				"AvanteInput",
 				"snacks_dashboard",
 				"snacks_terminal",
-				"codecompanion",
 			},
 		},
 		-- tabline = {
