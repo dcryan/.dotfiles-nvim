@@ -16,8 +16,7 @@ local function system_appearance()
 	return "light"
 end
 
-local function sync_colorscheme_with_system()
-	local appearance = system_appearance()
+local function set_appearance(appearance)
 	local colorscheme = appearance == "dark" and "tokyonight-dracula-pro-blade" or "tokyonight-day"
 
 	if vim.g.colors_name ~= colorscheme then
@@ -26,11 +25,36 @@ local function sync_colorscheme_with_system()
 	end
 end
 
-sync_colorscheme_with_system()
+set_appearance(system_appearance())
 
-vim.api.nvim_create_autocmd({ "FocusGained", "VimEnter" }, {
+-- Ask the host terminal for its background color. Unlike an OS appearance
+-- check, this also works when Nvim is running on a remote machine over SSH.
+local function query_terminal_background()
+	if #vim.api.nvim_list_uis() > 0 then
+		vim.api.nvim_ui_send("\027]11;?\027\\")
+	end
+end
+
+vim.api.nvim_create_autocmd("TermResponse", {
+	group = vim.api.nvim_create_augroup("TerminalAppearanceResponse", { clear = true }),
+	callback = function(event)
+		local red, green, blue = event.data.sequence:match("\027%]11;rgb:([%x]+)/([%x]+)/([%x]+)")
+		if not red then
+			return
+		end
+
+		local function channel(value)
+			return tonumber(value, 16) / (16 ^ #value - 1)
+		end
+
+		local luminance = 0.299 * channel(red) + 0.587 * channel(green) + 0.114 * channel(blue)
+		set_appearance(luminance < 0.5 and "dark" or "light")
+	end,
+})
+
+vim.api.nvim_create_autocmd({ "UIEnter", "FocusGained" }, {
 	group = vim.api.nvim_create_augroup("SystemAppearanceColorscheme", { clear = true }),
-	callback = sync_colorscheme_with_system,
+	callback = query_terminal_background,
 })
 
 vim.opt.number = true -- Show Line Numbers

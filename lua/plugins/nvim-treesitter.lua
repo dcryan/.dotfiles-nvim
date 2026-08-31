@@ -1,9 +1,13 @@
+local parser_install_dir = vim.fn.stdpath("data") .. "/treesitter"
+
 return {
 	"nvim-treesitter/nvim-treesitter",
 	branch = "master",
 	build = ":TSUpdate",
 	event = { "BufReadPre", "BufNewFile" },
+	cmd = { "TSInstall", "TSInstallSync", "TSUpdate", "TSUpdateSync", "TSUninstall" },
 	opts = {
+		parser_install_dir = parser_install_dir,
 		highlight = { enable = true },
 		indent = { enable = true },
 		ensure_installed = {
@@ -44,6 +48,7 @@ return {
 		},
 	},
 	config = function(_, opts)
+		vim.opt.runtimepath:append(parser_install_dir)
 		require("nvim-treesitter.configs").setup(opts)
 	end,
 }
