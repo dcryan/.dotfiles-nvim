@@ -15,7 +15,7 @@ return {
 			"c",
 			"css",
 			"gitignore",
-			"help",
+			"hcl",
 			"html",
 			"htmldjango",
 			"javascript",
@@ -50,5 +50,17 @@ return {
 	config = function(_, opts)
 		vim.opt.runtimepath:append(parser_install_dir)
 		require("nvim-treesitter.configs").setup(opts)
+
+		-- The master branch's directive predates multi-node captures (nvim 0.10+),
+		-- so match[id] is a list and it crashes with "attempt to call method 'range'".
+		vim.treesitter.query.add_directive("set-lang-from-info-string!", function(match, _, bufnr, pred, metadata)
+			local nodes = match[pred[2]]
+			local node = type(nodes) == "table" and nodes[1] or nodes
+			if not node then
+				return
+			end
+			local alias = vim.treesitter.get_node_text(node, bufnr):lower()
+			metadata["injection.language"] = vim.treesitter.language.get_lang(alias) or alias
+		end, { force = true, all = false })
 	end,
 }
