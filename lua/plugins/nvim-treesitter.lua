@@ -49,6 +49,15 @@ return {
 	},
 	config = function(_, opts)
 		vim.opt.runtimepath:append(parser_install_dir)
+
+		-- Swift's default branch has no generated parser, and the frozen master branch
+		-- runs `tree-sitter generate --no-bindings`, a flag current CLIs have dropped.
+		-- Upstream's pre-generated commit needs no CLI. Stay on 0.7.0: 0.7.1 dropped the
+		-- "#available" node that master's highlights.scm uses, which breaks highlighting.
+		local swift = require("nvim-treesitter.parsers").get_parser_configs().swift
+		swift.install_info.revision = "fadd0a0188f4bff57bdfc9ba829ae71b7b01488b" -- 0.7.0, generated
+		swift.install_info.requires_generate_from_grammar = false
+
 		require("nvim-treesitter.configs").setup(opts)
 
 		-- The master branch's directive predates multi-node captures (nvim 0.10+),
